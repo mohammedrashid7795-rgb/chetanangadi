@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>College Info Chatbot (No JS)</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#071421; --accent:#06b6d4; --bubble:#e6f0ff;
+    --user:#0ea5e9; --card-bg:#06101a; --text:#e6eef6;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial; background:linear-gradient(180deg,#071428,#021827); color:var(--text)}
+  .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+  .card{width:420px;max-width:96%;background:var(--card-bg);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column}
+  .head{background:linear-gradient(90deg,var(--accent),#2563eb);padding:14px;color:#012026;font-weight:700;text-align:center}
+  .viewport{height:520px; background:linear-gradient(180deg,#06121a,#071622); padding:16px; overflow:auto; display:block}
+  /* base bubble */
+  .bubble{display:block;max-width:84%;padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.3}
+  .bot{background:var(--bubble); color:#062033; align-self:flex-start}
+  .user{background:var(--user); color:#ffffff; align-self:flex-end}
+  /* layout container for inner sections */
+  .screen{display:none} /* hide all screens unless targeted */
+  /* show default home screen when no hash */
+  .screen#home { display:block; }
+  /* show the target section when its id matches hash */
+  .screen:target { display:block; }
+  /* options styling */
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .opts a{background:#022c33;color:#e6f0ff;padding:8px 12px;border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,0.04);font-weight:600}
+  .opts a:hover{background:#044b52}
+  /* make back and home buttons smaller */
+  .navs{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .navs a{background:transparent;color:#9fe0e8;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);text-decoration:none;font-size:13px}
+  .small{font-size:12px;color:#9fb7c9;margin-top:8px}
+  /* student result box */
+  .result{background:linear-gradient(180deg,#072836,#063647);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);color:#e6f0ff}
+  /* ensure anchor links visible and keyboard friendly */
+  a:focus{outline:2px solid rgba(6,182,212,0.35);outline-offset:2px}
+  /* Mobile adjustments */
+  @media (max-width:460px){
+    .viewport{height:68vh;padding:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="application" aria-label="College Info Chatbot (no JS)">
+      <div class="head">🎓 College Info ChatBot</div>
+
+      <!-- The viewport holds all 'chat screens' — simple :target navigation -->
+      <div class="viewport" id="viewport">
+
+        <!-- HOME (default) -->
+        <section id="home" class="screen" aria-live="polite">
+          <div class="bubble bot">Welcome! Please choose user type (click an option):</div>
+          <div class="opts" role="group" aria-label="user type options">
+            <a href="#guest">Guest User</a>
+            <a href="#student">Student Login</a>
+          </div>
+          <div class="small">Click answers — no typing. Works offline or on GitHub Pages.</div>
+        </section>
+
+        <!-- GUEST MENU -->
+        <section id="guest" class="screen" aria-live="polite">
+          <div class="bubble bot">Guest User — choose one:</div>
+          <div class="opts">
+            <a href="#branches">Branches Information</a>
+            <a href="#fees">Fees Information</a>
+            <a href="#advantages">Advantages of Joining</a>
+          </div>
+          <div class="navs">
+            <a href="#home">⬅ Back to Start</a>
+          </div>
+        </section>
+
+        <!-- BRANCHES -->
+        <section id="branches" class="screen" aria-live="polite">
+          <div class="bubble bot">Branches Information for Admission:</div>
+          <div class="bubble bot">
+            • <b>Computer Science</b> — software, AI, web & apps.  
+            • <b>Civil</b> — construction, surveying, infrastructure.  
+            • <b>Electronics & Communication</b> — embedded systems, telecom.  
+            • <b>Electrical & Electronics</b> — power systems, automation.  
+            • <b>ADFT</b> — apparel design & fabrication technology.  
+            • <b>Mechanical</b> — machines, manufacturing, design.
+          </div>
+          <div class="navs">
+            <a href="#guest">⬅ Back</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+        <!-- FEES -->
+        <section id="fees" class="screen" aria-live="polite">
+          <div class="bubble bot">Fees Structure (project: blanks shown)</div>
+          <div class="bubble bot">
+            Computer Science: ________  
+            Civil: ________  
+            Electronics & Communication: ________  
+            Electrical & Electronics: ________  
+            ADFT: ________  
+            Mechanical: ________
+          </div>
+          <div class="navs">
+            <a href="#guest">⬅ Back</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+        <!-- ADVANTAGES -->
+        <section id="advantages" class="screen" aria-live="polite">
+          <div class="bubble bot">Advantages of joining our diploma college:</div>
+          <div class="bubble bot">
+            • Good placement support with local & national recruiters.  
+            • Hands-on labs, practical projects and internships.  
+            • Affordable fees and scholarship support for meritorious students.  
+            • Industry-oriented curriculum and soft skills training.
+          </div>
+          <div class="navs">
+            <a href="#guest">⬅ Back</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+        <!-- STUDENT LOGIN (clickable choices) -->
+        <section id="student" class="screen" aria-live="polite">
+          <div class="bubble bot">Student Login (demo): choose your branch — we'll show a saved student record for that branch.</div>
+
+          <div class="opts" role="group" aria-label="select branch">
+            <!-- Each link goes to a specific student result anchor -->
+            <a href="#stu1">Computer Science (Mohammed Rashid)</a>
+            <a href="#stu2">Computer Science (Rohith Kumar)</a>
+            <a href="#stu3">Mechanical (Shahid Pasha)</a>
+            <a href="#stu4">Electronics & Communication (Dhanush B.S)</a>
+          </div>
+
+          <div class="navs">
+            <a href="#home">⬅ Back to Start</a>
+          </div>
+        </section>
+
+        <!-- STUDENT RESULTS (each is a target section) -->
+        <section id="stu1" class="screen" aria-live="polite">
+          <div class="bubble user">Selected: Mohammed Rashid (Computer Science)</div>
+          <div class="bubble bot result">
+            Name: <b>Mohammed Rashid</b>  
+            Register No: <b>485CS23036</b>  
+            Branch: <b>Computer Science</b>  
+            CGPA: <b>6</b>
+
+            Suggested next steps & careers:  
+            • Improve data structures & Python; build 2–3 portfolio projects.  
+            • Courses: Web Development (HTML/CSS/JS), Python (Django/Flask), Git.  
+            • Job paths: Junior Web Developer, QA / Testing, IT Support, Internships.
+          </div>
+          <div class="navs">
+            <a href="#student">⬅ Back to students</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+        <section id="stu2" class="screen" aria-live="polite">
+          <div class="bubble user">Selected: Rohith Kumar Naika (Computer Science)</div>
+          <div class="bubble bot result">
+            Name: <b>Rohith Kumar Naika</b>  
+            Register No: <b>485CS23048</b>  
+            Branch: <b>Computer Science</b>  
+            CGPA: <b>6</b>
+
+            Suggested next steps & careers:  
+            • Strengthen Java and databases; do small backend projects.  
+            • Courses: Java (Spring basics), SQL, Data Structures.  
+            • Job paths: Backend Intern, Support Engineer, Trainee Developer.
+          </div>
+          <div class="navs">
+            <a href="#student">⬅ Back to students</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+        <section id="stu3" class="screen" aria-live="polite">
+          <div class="bubble user">Selected: Shahid Pasha (Mechanical)</div>
+          <div class="bubble bot result">
+            Name: <b>Shahid Pasha</b>  
+            Register No: <b>485ME23047</b>  
+            Branch: <b>Mechanical</b>  
+            CGPA: <b>9</b>
+
+            Suggested next steps & careers:  
+            • Excellent CGPA — target core design or higher studies.  
+            • Courses: CAD/CAM, SolidWorks, Robotics, Automation.  
+            • Job paths: Design Engineer, R&D Intern, Production Engineer.
+          </div>
+          <div class="navs">
+            <a href="#student">⬅ Back to students</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+        <section id="stu4" class="screen" aria-live="polite">
+          <div class="bubble user">Selected: Dhanush B.S (Electronics & Communication)</div>
+          <div class="bubble bot result">
+            Name: <b>Dhanush B.S</b>  
+            Register No: <b>485EC23013</b>  
+            Branch: <b>Electronics and Communication</b>  
+            CGPA: <b>7</b>
+
+            Suggested next steps & careers:  
+            • Learn embedded systems, IoT basics, and simple PCB design.  
+            • Courses: Embedded C, Arduino/RPi, IoT fundamentals.  
+            • Job paths: Embedded Engineer, IoT Developer, Hardware Intern.
+          </div>
+          <div class="navs">
+            <a href="#student">⬅ Back to students</a>
+            <a href="#home">🏠 Home</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
