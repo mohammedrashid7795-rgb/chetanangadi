@@ -1,223 +1,650 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>College Info Chatbot (No JS)</title>
+<meta charset="UTF-8">
+<title>Sree Siddarameshwara Polytechnic, Tiptur - Student Management System</title>
+
 <style>
-  :root{
-    --bg:#0b1220; --panel:#071421; --accent:#06b6d4; --bubble:#e6f0ff;
-    --user:#0ea5e9; --card-bg:#06101a; --text:#e6eef6;
-  }
-  html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial; background:linear-gradient(180deg,#071428,#021827); color:var(--text)}
-  .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-  .card{width:420px;max-width:96%;background:var(--card-bg);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column}
-  .head{background:linear-gradient(90deg,var(--accent),#2563eb);padding:14px;color:#012026;font-weight:700;text-align:center}
-  .viewport{height:520px; background:linear-gradient(180deg,#06121a,#071622); padding:16px; overflow:auto; display:block}
-  /* base bubble */
-  .bubble{display:block;max-width:84%;padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;line-height:1.3}
-  .bot{background:var(--bubble); color:#062033; align-self:flex-start}
-  .user{background:var(--user); color:#ffffff; align-self:flex-end}
-  /* layout container for inner sections */
-  .screen{display:none} /* hide all screens unless targeted */
-  /* show default home screen when no hash */
-  .screen#home { display:block; }
-  /* show the target section when its id matches hash */
-  .screen:target { display:block; }
-  /* options styling */
-  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .opts a{background:#022c33;color:#e6f0ff;padding:8px 12px;border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,0.04);font-weight:600}
-  .opts a:hover{background:#044b52}
-  /* make back and home buttons smaller */
-  .navs{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
-  .navs a{background:transparent;color:#9fe0e8;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);text-decoration:none;font-size:13px}
-  .small{font-size:12px;color:#9fb7c9;margin-top:8px}
-  /* student result box */
-  .result{background:linear-gradient(180deg,#072836,#063647);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);color:#e6f0ff}
-  /* ensure anchor links visible and keyboard friendly */
-  a:focus{outline:2px solid rgba(6,182,212,0.35);outline-offset:2px}
-  /* Mobile adjustments */
-  @media (max-width:460px){
-    .viewport{height:68vh;padding:12px}
-  }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Polytechnic orange-yellow theme matching the college photo */
+    background: linear-gradient(rgba(255, 165, 0, 0.85), rgba(255, 193, 7, 0.8)), 
+                url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRkZCQjgwIi8+CjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjExMDAiIGhlaWdodD0iNDUwIiByeD0iMjUiIGZpbGw9IiNGRkY4MDAiLz4KPHBhdGggZD0iTTIwMCAxMDAgTDIwMCAyMDBMMTUwIDIwMEwxNTAgMTAwIFoiIGZpbGw9IiNGRjgwMDAiLz4KPHRleHQgeD0iNjAwIiB5PSIzMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNEMDAwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNyZWUgU2lkZGFyYW1lc3h3YXJhPC90ZXh0Pgo8L3N2Zz4K');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 20px;
+    min-height: 100vh;
+}
+.container {
+    max-width: 1400px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.97);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+h2 {
+    text-align: center;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    font-size: 2.8em;
+    text-shadow: none;
+    font-weight: bold;
+}
+.branch-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.tab-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.tab-btn.active {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+.tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.search-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, #fff7e6, #fffaf0);
+    border-radius: 15px;
+    border: 2px solid #ffeaa7;
+    box-shadow: 0 5px 20px rgba(255, 193, 7, 0.2);
+}
+#searchInput {
+    flex: 1;
+    min-width: 300px;
+    padding: 14px;
+    border: 2px solid #ffd93d;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: white;
+    font-size: 14px;
+}
+#searchInput:focus {
+    border-color: #ff6b35;
+    box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+    outline: none;
+}
+.search-btn {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+.input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, #fff7e6, #fffaf0);
+    border-radius: 15px;
+    border: 2px solid #ffeaa7;
+    box-shadow: 0 5px 20px rgba(255, 193, 7, 0.2);
+}
+.input-row input, .input-row select {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px;
+    border: 2px solid #ffd93d;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: white;
+    font-size: 14px;
+}
+.input-row input:focus, .input-row select:focus {
+    border-color: #ff6b35;
+    box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+    outline: none;
+}
+.input-row textarea {
+    flex: 2;
+    min-width: 450px;
+    height: 85px;
+    resize: vertical;
+    padding: 14px;
+    border: 2px solid #ffd93d;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: white;
+}
+.input-row textarea:focus {
+    border-color: #ff6b35;
+    box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+th {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    padding: 18px 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    white-space: nowrap;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+td {
+    padding: 15px 10px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid #ffeaa7;
+    transition: all 0.3s ease;
+}
+tr:nth-child(even) {
+    background: #fffaf5;
+}
+tr:hover {
+    background: linear-gradient(90deg, #fff3e6, #ffe8cc);
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.15);
+}
+.no-data {
+    text-align: center;
+    padding: 50px;
+    color: #666;
+    font-size: 18px;
+    font-style: italic;
+}
+.stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.stat-card {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 160px;
+    box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
+}
+.marks-input { width: 95px; }
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 35px 0;
+    flex-wrap: wrap;
+}
+select { background: white; padding: 14px; }
+@media (max-width: 768px) {
+    .input-row, .search-row { flex-direction: column; }
+    .input-row input, .input-row select, .input-row textarea, #searchInput { min-width: 100%; }
+    .branch-tabs { flex-direction: column; align-items: center; }
+}
 </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <div class="card" role="application" aria-label="College Info Chatbot (no JS)">
-      <div class="head">🎓 College Info ChatBot</div>
+<div class="container">
+    <h2>🏛️ Sree Siddarameshwara Polytechnic, Tiptur</h2>
+    <h3 style="text-align: center; color: #ff6b35; margin-bottom: 20px;">Student Management System</h3>
 
-      <!-- The viewport holds all 'chat screens' — simple :target navigation -->
-      <div class="viewport" id="viewport">
-
-        <!-- HOME (default) -->
-        <section id="home" class="screen" aria-live="polite">
-          <div class="bubble bot">Welcome! Please choose user type (click an option):</div>
-          <div class="opts" role="group" aria-label="user type options">
-            <a href="#guest">Guest User</a>
-            <a href="#student">Student Login</a>
-          </div>
-          <div class="small">Click answers — no typing. Works offline or on GitHub Pages.</div>
-        </section>
-
-        <!-- GUEST MENU -->
-        <section id="guest" class="screen" aria-live="polite">
-          <div class="bubble bot">Guest User — choose one:</div>
-          <div class="opts">
-            <a href="#branches">Branches Information</a>
-            <a href="#fees">Fees Information</a>
-            <a href="#advantages">Advantages of Joining</a>
-          </div>
-          <div class="navs">
-            <a href="#home">⬅ Back to Start</a>
-          </div>
-        </section>
-
-        <!-- BRANCHES -->
-        <section id="branches" class="screen" aria-live="polite">
-          <div class="bubble bot">Branches Information for Admission:</div>
-          <div class="bubble bot">
-            • <b>Computer Science</b> — software, AI, web & apps.  
-            • <b>Civil</b> — construction, surveying, infrastructure.  
-            • <b>Electronics & Communication</b> — embedded systems, telecom.  
-            • <b>Electrical & Electronics</b> — power systems, automation.  
-            • <b>ADFT</b> — apparel design & fabrication technology.  
-            • <b>Mechanical</b> — machines, manufacturing, design.
-          </div>
-          <div class="navs">
-            <a href="#guest">⬅ Back</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-        <!-- FEES -->
-        <section id="fees" class="screen" aria-live="polite">
-          <div class="bubble bot">Fees Structure (project: blanks shown)</div>
-          <div class="bubble bot">
-            Computer Science: ________  
-            Civil: ________  
-            Electronics & Communication: ________  
-            Electrical & Electronics: ________  
-            ADFT: ________  
-            Mechanical: ________
-          </div>
-          <div class="navs">
-            <a href="#guest">⬅ Back</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-        <!-- ADVANTAGES -->
-        <section id="advantages" class="screen" aria-live="polite">
-          <div class="bubble bot">Advantages of joining our diploma college:</div>
-          <div class="bubble bot">
-            • Good placement support with local & national recruiters.  
-            • Hands-on labs, practical projects and internships.  
-            • Affordable fees and scholarship support for meritorious students.  
-            • Industry-oriented curriculum and soft skills training.
-          </div>
-          <div class="navs">
-            <a href="#guest">⬅ Back</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-        <!-- STUDENT LOGIN (clickable choices) -->
-        <section id="student" class="screen" aria-live="polite">
-          <div class="bubble bot">Student Login (demo): choose your branch — we'll show a saved student record for that branch.</div>
-
-          <div class="opts" role="group" aria-label="select branch">
-            <!-- Each link goes to a specific student result anchor -->
-            <a href="#stu1">Computer Science (Mohammed Rashid)</a>
-            <a href="#stu2">Computer Science (Rohith Kumar)</a>
-            <a href="#stu3">Mechanical (Shahid Pasha)</a>
-            <a href="#stu4">Electronics & Communication (Dhanush B.S)</a>
-          </div>
-
-          <div class="navs">
-            <a href="#home">⬅ Back to Start</a>
-          </div>
-        </section>
-
-        <!-- STUDENT RESULTS (each is a target section) -->
-        <section id="stu1" class="screen" aria-live="polite">
-          <div class="bubble user">Selected: Mohammed Rashid (Computer Science)</div>
-          <div class="bubble bot result">
-            Name: <b>Mohammed Rashid</b>  
-            Register No: <b>485CS23036</b>  
-            Branch: <b>Computer Science</b>  
-            CGPA: <b>6</b>
-
-            Suggested next steps & careers:  
-            • Improve data structures & Python; build 2–3 portfolio projects.  
-            • Courses: Web Development (HTML/CSS/JS), Python (Django/Flask), Git.  
-            • Job paths: Junior Web Developer, QA / Testing, IT Support, Internships.
-          </div>
-          <div class="navs">
-            <a href="#student">⬅ Back to students</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-        <section id="stu2" class="screen" aria-live="polite">
-          <div class="bubble user">Selected: Rohith Kumar Naika (Computer Science)</div>
-          <div class="bubble bot result">
-            Name: <b>Rohith Kumar Naika</b>  
-            Register No: <b>485CS23048</b>  
-            Branch: <b>Computer Science</b>  
-            CGPA: <b>6</b>
-
-            Suggested next steps & careers:  
-            • Strengthen Java and databases; do small backend projects.  
-            • Courses: Java (Spring basics), SQL, Data Structures.  
-            • Job paths: Backend Intern, Support Engineer, Trainee Developer.
-          </div>
-          <div class="navs">
-            <a href="#student">⬅ Back to students</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-        <section id="stu3" class="screen" aria-live="polite">
-          <div class="bubble user">Selected: Shahid Pasha (Mechanical)</div>
-          <div class="bubble bot result">
-            Name: <b>Shahid Pasha</b>  
-            Register No: <b>485ME23047</b>  
-            Branch: <b>Mechanical</b>  
-            CGPA: <b>9</b>
-
-            Suggested next steps & careers:  
-            • Excellent CGPA — target core design or higher studies.  
-            • Courses: CAD/CAM, SolidWorks, Robotics, Automation.  
-            • Job paths: Design Engineer, R&D Intern, Production Engineer.
-          </div>
-          <div class="navs">
-            <a href="#student">⬅ Back to students</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-        <section id="stu4" class="screen" aria-live="polite">
-          <div class="bubble user">Selected: Dhanush B.S (Electronics & Communication)</div>
-          <div class="bubble bot result">
-            Name: <b>Dhanush B.S</b>  
-            Register No: <b>485EC23013</b>  
-            Branch: <b>Electronics and Communication</b>  
-            CGPA: <b>7</b>
-
-            Suggested next steps & careers:  
-            • Learn embedded systems, IoT basics, and simple PCB design.  
-            • Courses: Embedded C, Arduino/RPi, IoT fundamentals.  
-            • Job paths: Embedded Engineer, IoT Developer, Hardware Intern.
-          </div>
-          <div class="navs">
-            <a href="#student">⬅ Back to students</a>
-            <a href="#home">🏠 Home</a>
-          </div>
-        </section>
-
-      </div>
+    <!-- Branch Filter Tabs -->
+    <div class="branch-tabs">
+        <button class="tab-btn active" onclick="filterByBranch('all')" id="allTab">📊 All Branches</button>
+        <button class="tab-btn" onclick="filterByBranch('Computer Science and Engineering')" id="cseTab">💻 CSE</button>
+        <button class="tab-btn" onclick="filterByBranch('Civil Engineering')" id="civilTab">🏗️ Civil</button>
+        <button class="tab-btn" onclick="filterByBranch('Electronics Communication and Engineering')" id="eceTab">📡 ECE</button>
+        <button class="tab-btn" onclick="filterByBranch('Mechanical Engineering')" id="mechTab">⚙️ Mechanical</button>
+        <button class="tab-btn" onclick="filterByBranch('Electronics Engineering')" id="eeTab">🔌 Electronics</button>
+        <button class="tab-btn" onclick="filterByBranch('Apparel design and fabrication technology')" id="apparelTab">👗 Apparel</button>
     </div>
-  </div>
+
+    <!-- Search Row -->
+    <div class="search-row">
+        <input type="text" id="searchInput" placeholder="🔍 Search by Name, USN, Phone, or Address..." onkeyup="performSearch()">
+        <button class="search-btn" onclick="performSearch()">🔎 Search</button>
+        <button class="search-btn" onclick="clearSearch()" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">🧹 Clear</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div style="font-size: 2.2em; font-weight: bold;" id="totalStudents">0</div>
+            <div>Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div style="font-size: 2.2em; font-weight: bold;" id="currentBranchCount">0</div>
+            <div id="currentBranchName">All Branches</div>
+        </div>
+        <div class="stat-card">
+            <div style="font-size: 2.2em; font-weight: bold;" id="searchResults">0</div>
+            <div>Search Results</div>
+        </div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="input-row">
+        <input type="text" id="name" placeholder="👤 Student Name">
+        <input type="text" id="usn" placeholder="🆔 USN">
+    </div>
+
+    <div class="input-row">
+        <select id="branch">
+            <option value="">📚 Select Branch</option>
+            <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+            <option value="Electronics Communication and Engineering">Electronics Communication and Engineering</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+            <option value="Electronics Engineering">Electronics Engineering</option>
+            <option value="Apparel design and fabrication technology">Apparel design and fabrication technology</option>
+        </select>
+        <input type="number" id="semester" placeholder="📖 Semester" min="1" max="8">
+    </div>
+
+    <div class="input-row">
+        <input type="tel" id="phone" placeholder="📱 Phone Number">
+        <input type="text" id="aadhaar" placeholder="🆔 Aadhaar (12 digits)">
+    </div>
+
+    <div class="input-row">
+        <input type="text" id="caste" placeholder="👥 Caste">
+        <input type="number" id="income" placeholder="💰 Family Income (₹)">
+    </div>
+
+    <div class="input-row">
+        <input type="number" id="tenth" class="marks-input" placeholder="📚 10th %" min="0" max="100">
+        <input type="number" id="puc" class="marks-input" placeholder="🎓 PUC %" min="0" max="100">
+        <input type="number" id="iti" class="marks-input" placeholder="🔧 ITI %" min="0" max="100">
+    </div>
+
+    <div class="input-row">
+        <select id="bloodGroup">
+            <option value="">🩸 Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+        <textarea id="address" placeholder="🏠 Complete Address"></textarea>
+    </div>
+
+    <div class="btn-container">
+        <button class="add-btn tab-btn" onclick="addStudent()">➕ Add Student</button>
+        <button class="update-btn tab-btn" onclick="updateStudent()" style="display:none;">✏️ Update Student</button>
+        <button class="export-btn tab-btn" onclick="exportToExcel()">📊 Export to Excel</button>
+    </div>
+
+    <!-- Students Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>USN</th>
+                <th>Branch</th>
+                <th>Sem</th>
+                <th>Phone</th>
+                <th>Aadhaar</th>
+                <th>Caste</th>
+                <th>Income</th>
+                <th>10th</th>
+                <th>PUC</th>
+                <th>ITI</th>
+                <th>Blood</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable">
+            <tr><td colspan="14" class="no-data">👨‍🎓 No students found. Add your first student!</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let editIndex = null;
+let currentFilter = 'all';
+let searchTerm = '';
+
+const branches = [
+    "Computer Science and Engineering",
+    "Civil Engineering",
+    "Electronics Communication and Engineering",
+    "Mechanical Engineering",
+    "Electronics Engineering",
+    "Apparel design and fabrication technology"
+];
+
+function getBranchShort(branch) {
+    const shorts = {
+        "Computer Science and Engineering": "CSE",
+        "Civil Engineering": "Civil",
+        "Electronics Communication and Engineering": "ECE", 
+        "Mechanical Engineering": "Mech",
+        "Electronics Engineering": "ECE",
+        "Apparel design and fabrication technology": "Apparel"
+    };
+    return shorts[branch] || branch.substring(0, 15) + '...';
+}
+
+function updateStats() {
+    document.getElementById("totalStudents").textContent = students.length;
+    
+    let filteredStudents = getFilteredStudents();
+    document.getElementById("currentBranchCount").textContent = filteredStudents.length;
+    document.getElementById("currentBranchName").textContent = currentFilter === 'all' ? 'All Branches' : getBranchShort(currentFilter);
+    document.getElementById("searchResults").textContent = filteredStudents.length;
+}
+
+function getFilteredStudents() {
+    let filtered = students;
+    if (currentFilter !== 'all') {
+        filtered = filtered.filter(s => s.branch === currentFilter);
+    }
+    if (searchTerm.trim()) {
+        const term = searchTerm.toLowerCase();
+        filtered = filtered.filter(s => 
+            s.name.toLowerCase().includes(term) ||
+            s.usn.toLowerCase().includes(term) ||
+            s.phone.includes(term) ||
+            s.address.toLowerCase().includes(term)
+        );
+    }
+    return filtered;
+}
+
+function performSearch() {
+    searchTerm = document.getElementById("searchInput").value;
+    displayStudents();
+    updateStats();
+}
+
+function clearSearch() {
+    searchTerm = '';
+    document.getElementById("searchInput").value = '';
+    displayStudents();
+    updateStats();
+}
+
+function filterByBranch(branch) {
+    currentFilter = branch;
+    
+    // Update active tab
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    displayStudents();
+    updateStats();
+}
+
+function displayStudents() {
+    let table = document.getElementById("studentTable");
+    let filteredStudents = getFilteredStudents();
+    
+    table.innerHTML = "";
+    
+    if (filteredStudents.length === 0) {
+        let message = searchTerm ? '📂 No students match your search. Try different keywords!' : 
+                     currentFilter !== 'all' ? '📂 No students found in this branch. Add students to see them here!' : 
+                     '👨‍🎓 No students found. Add your first student!';
+        table.innerHTML = `<tr><td colspan="14" class="no-data">${message}</td></tr>`;
+        updateStats();
+        return;
+    }
+    
+    filteredStudents.forEach((s, index) => {
+        const globalIndex = students.indexOf(s);
+        const branchShort = getBranchShort(s.branch);
+        const addressShort = s.address.length > 20 ? s.address.substring(0,20)+'...' : s.address;
+        
+        table.innerHTML += `
+        <tr>
+            <td style="font-weight: 600; color: #2c3e50;">${s.name}</td>
+            <td><strong>${s.usn}</strong></td>
+            <td title="${s.branch}"><strong>${branchShort}</strong></td>
+            <td style="background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; font-weight: bold; border-radius: 8px; padding: 8px;">${s.sem}</td>
+            <td>${s.phone}</td>
+            <td>${formatAadhaar(s.aadhaar)}</td>
+            <td>${s.caste}</td>
+            <td style="color: #27ae60; font-weight: bold;">₹${s.income.toLocaleString()}</td>
+            <td style="color: ${getMarksColor(s.tenth)};">${s.tenth}%</td>
+            <td style="color: ${getMarksColor(s.puc)};">${s.puc}%</td>
+            <td style="color: ${getMarksColor(s.iti)};">${s.iti || '-'}</td>
+            <td style="font-weight: bold; color: #e74c3c;">${s.bloodGroup}</td>
+            <td title="${s.address}">${addressShort}</td>
+            <td>
+                <button class="edit-btn tab-btn" onclick="editStudent(${globalIndex})" style="padding:8px 12px; font-size:12px; margin:2px;">✏️ Edit</button>
+                <button class="delete-btn tab-btn" onclick="deleteStudent(${globalIndex})" style="padding:8px 12px; font-size:12px; margin:2px; background: linear-gradient(135deg, #e74c3c, #c0392b);">🗑️ Delete</button>
+            </td>
+        </tr>`;
+    });
+    updateStats();
+}
+
+function getMarksColor(marks) {
+    if (!marks) return '#7f8c8d';
+    if (marks >= 90) return '#27ae60';
+    if (marks >= 75) return '#f39c12';
+    if (marks >= 60) return '#f1c40f';
+    return '#e74c3c';
+}
+
+function formatAadhaar(aadhaar) {
+    if (aadhaar.length === 12) {
+        return aadhaar.replace(/(\d{4})(\d{4})(\d{4})/, '$1-$2-$3');
+    }
+    return aadhaar;
+}
+
+function validateInputs() {
+    const inputs = {
+        name: document.getElementById("name").value.trim(),
+        usn: document.getElementById("usn").value.trim(),
+        branch: document.getElementById("branch").value.trim(),
+        sem: document.getElementById("semester").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        aadhaar: document.getElementById("aadhaar").value.trim(),
+        caste: document.getElementById("caste").value.trim(),
+        income: document.getElementById("income").value.trim(),
+        tenth: document.getElementById("tenth").value.trim(),
+        puc: document.getElementById("puc").value.trim(),
+        iti: document.getElementById("iti").value.trim(),
+        bloodGroup: document.getElementById("bloodGroup").value,
+        address: document.getElementById("address").value.trim()
+    };
+
+    if (!inputs.name || !inputs.usn || !inputs.branch || !inputs.sem || !inputs.phone || 
+        !inputs.aadhaar || !inputs.caste || !inputs.income || !inputs.tenth || !inputs.puc || 
+        !inputs.bloodGroup || !inputs.address) {
+        alert("Please fill all mandatory fields ⭐");
+        return false;
+    }
+
+    if (inputs.aadhaar.length !== 12 || isNaN(inputs.aadhaar)) {
+        alert("Aadhaar must be exactly 12 digits 🔢");
+        return false;
+    }
+    if (inputs.phone.length !== 10 || isNaN(inputs.phone)) {
+        alert("Phone number must be exactly 10 digits 📱");
+        return false;
+    }
+    if (parseFloat(inputs.tenth) > 100 || parseFloat(inputs.puc) > 100 || 
+        (inputs.iti && parseFloat(inputs.iti) > 100)) {
+        alert("Marks cannot exceed 100% 📊");
+        return false;
+    }
+
+    return true;
+}
+
+function addStudent() {
+    if (!validateInputs()) return;
+
+    students.push({
+        name: document.getElementById("name").value.trim(),
+        usn: document.getElementById("usn").value.trim(),
+        branch: document.getElementById("branch").value,
+        sem: document.getElementById("semester").value,
+        phone: document.getElementById("phone").value.trim(),
+        aadhaar: document.getElementById("aadhaar").value.trim(),
+        caste: document.getElementById("caste").value.trim(),
+        income: parseInt(document.getElementById("income").value),
+        tenth: parseFloat(document.getElementById("tenth").value),
+        puc: parseFloat(document.getElementById("puc").value),
+        iti: document.getElementById("iti").value ? parseFloat(document.getElementById("iti").value) : null,
+        bloodGroup: document.getElementById("bloodGroup").value,
+        address: document.getElementById("address").value.trim()
+    });
+    saveAndRefresh();
+}
+
+function deleteStudent(index) {
+    if (confirm("Are you sure to delete this student? 🗑️")) {
+        students.splice(index, 1);
+        saveAndRefresh();
+    }
+}
+
+function editStudent(index) {
+    let s = students[index];
+    document.getElementById("name").value = s.name;
+    document.getElementById("usn").value = s.usn;
+    document.getElementById("branch").value = s.branch;
+    document.getElementById("semester").value = s.sem;
+    document.getElementById("phone").value = s.phone;
+    document.getElementById("aadhaar").value = s.aadhaar;
+    document.getElementById("caste").value = s.caste;
+    document.getElementById("income").value = s.income;
+    document.getElementById("tenth").value = s.tenth;
+    document.getElementById("puc").value = s.puc;
+    document.getElementById("iti").value = s.iti || "";
+    document.getElementById("bloodGroup").value = s.bloodGroup;
+    document.getElementById("address").value = s.address;
+
+    editIndex = index;
+    toggleButtons(true);
+}
+
+function updateStudent() {
+    if (!validateInputs()) return;
+
+    students[editIndex] = {
+        name: document.getElementById("name").value.trim(),
+        usn: document.getElementById("usn").value.trim(),
+        branch: document.getElementById("branch").value,
+        sem: document.getElementById("semester").value,
+        phone: document.getElementById("phone").value.trim(),
+        aadhaar: document.getElementById("aadhaar").value.trim(),
+        caste: document.getElementById("caste").value.trim(),
+        income: parseInt(document.getElementById("income").value),
+        tenth: parseFloat(document.getElementById("tenth").value),
+        puc: parseFloat(document.getElementById("puc").value),
+        iti: document.getElementById("iti").value ? parseFloat(document.getElementById("iti").value) : null,
+        bloodGroup: document.getElementById("bloodGroup").value,
+        address: document.getElementById("address").value.trim()
+    };
+    saveAndRefresh();
+    toggleButtons(false);
+}
+
+function exportToExcel() {
+    if (students.length === 0) {
+        alert("No students to export! 📭");
+        return;
+    }
+
+    let exportData = getFilteredStudents();
+
+    const data = exportData.map(s => ({
+        'Name': s.name,
+        'USN': s.usn,
+        'Branch': s.branch,
+        'Semester': s.sem,
+        'Phone': s.phone,
+        'Aadhaar': formatAadhaar(s.aadhaar),
+        'Caste': s.caste,
+        'Family Income': `₹${s.income.toLocaleString()}`,
+        '10th %': `${s.tenth}%`,
+        'PUC %': `${s.puc}%`,
+        'ITI %': s.iti ? `${s.iti}%` : '-',
+        'Blood Group': s.bloodGroup,
+        'Address': s.address
+    }));
+
+    const ws = XLSX.utils.json_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    const sheetName = currentFilter === 'all' ? (searchTerm ? "Search_Results" : "All_Students") : getBranchShort(currentFilter);
+    XLSX.utils.book_append_sheet(wb, ws, sheetName);
+    ws['!cols'] = [
+        {wch:15}, {wch:12}, {wch:25}, {wch:10}, {wch:12},
+        {wch:18}, {wch:12}, {wch:15}, {wch:10}, {wch:10},
+        {wch:10}, {wch:12}, {wch:30}
+    ];
+
+    XLSX.writeFile(wb, `${sheetName}_Students_${new Date().toISOString().slice(0,10)}.xlsx`);
+    alert(`✅ Successfully exported ${exportData.length} students to Excel!`);
+}
+
+function saveAndRefresh() {
+    localStorage.setItem("students", JSON.stringify(students));
+    displayStudents();
+    clearInputs();
+}
+
+function clearInputs() {
+    document.querySelectorAll('input, select, textarea').forEach(input => input.value = "");
+    searchTerm = '';
+    document.getElementById("searchInput").value = '';
+}
+
+function toggleButtons(editMode) {
+    document.querySelector(".add-btn").style.display = editMode ? "none" : "inline-block";
+    document.querySelector(".update-btn").style.display = editMode ? "inline-block" : "none";
+}
+
+// Initialize
+displayStudents();
+updateStats();
+</script>
+
 </body>
 </html>
